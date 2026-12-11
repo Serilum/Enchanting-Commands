@@ -2,16 +2,16 @@ package com.serilum.enchantingcommands.cmds;
 import com.serilum.enchantingcommands.util.Reference;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.natamus.collective.functions.MessageFunctions;
+import net.minecraft.commands.arguments.IntegerArgument;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.enchantingcommands.config.ConfigHandler;
 import com.serilum.enchantingcommands.util.Util;
 import it.unimi.dsi.fastutil.objects.Object2IntMap.Entry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.commands.arguments.ResourceArgument;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -28,7 +28,7 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 public class CommandEc {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext) {
 		dispatcher.register(Commands.literal(ConfigHandler.enchantCommandString)
-			.requires((iCommandSender) -> iCommandSender.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+			.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
 			.executes((command) -> {
 				sendUsage(command.getSource());
 				return 1;
@@ -43,8 +43,8 @@ public class CommandEc {
 				return 1;
 			}))
 			.then(Commands.literal("enchant")
-			.then(Commands.argument("enchantment", ResourceArgument.resource(commandBuildContext, Registries.ENCHANTMENT))
-			.then(Commands.argument("level", IntegerArgumentType.integer(0, 255))
+			.then(Commands.argument("enchantment", ResourceArgument.resource(Registries.ENCHANTMENT))
+			.then(Commands.argument("level", IntegerArgument.integer(0, 255))
 			.executes((command) -> {
 				CommandSourceStack source = command.getSource();
 				Entity entity = source.getEntity();
@@ -59,7 +59,7 @@ public class CommandEc {
 				ItemStack held = player.getMainHandItem();
 
 				Enchantment enchantment = ResourceArgument.getEnchantment(command, "enchantment").value();
-				int level = IntegerArgumentType.getInteger(command, "level");
+				int level = IntegerArgument.getInteger(command, "level");
 
 				if (!player.hasItemInSlot(EquipmentSlot.MAINHAND)) {
 					MessageFunctions.sendTranslatableMessage(player, "collective.enchantingcommands.message.enchantableitemmain", ChatFormatting.RED);

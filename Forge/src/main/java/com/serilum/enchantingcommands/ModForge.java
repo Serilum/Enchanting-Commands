@@ -1,7 +1,7 @@
 package com.serilum.enchantingcommands;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.enchantingcommands.forge.config.IntegrateForgeConfig;
 import com.serilum.enchantingcommands.forge.events.ForgeCommandRegisterEvent;
 import com.serilum.enchantingcommands.util.Reference;

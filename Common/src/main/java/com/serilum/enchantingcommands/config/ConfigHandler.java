@@ -1,6 +1,6 @@
 package com.serilum.enchantingcommands.config;
 
-import com.natamus.collective.config.DuskConfig;
+import com.serilum.collective.config.DuskConfig;
 import com.serilum.enchantingcommands.util.Reference;
 
 import java.util.Arrays;
